@@ -253,6 +253,7 @@ INNER JOIN OrderDetails AS od ON od.OrderID   = o.OrderID
 INNER JOIN Products     AS p  ON p.ProductID  = od.ProductID;
 GO
 
+-- kontrol
 SELECT *
 FROM   vw_SiparisOzet
 ORDER BY SiparisTarihi;
