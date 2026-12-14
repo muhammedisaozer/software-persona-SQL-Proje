@@ -45,5 +45,5 @@ seferde çalıştırılabilir; tekrar çalıştırıldığında veri tabanını 
 Yedekleme adımı için `C:\Yedek` klasörünün önceden oluşturulmuş olması gerekir.
 
 Script ayrıca çevrim içi bir SQL Server 2022 ortamında test edilmiştir:
-[dbfiddle.uk/8UOUW6Lb](https://dbfiddle.uk/8UOUW6Lb) (bu ortamda yedek, `C:\Yedek` yerine sunucunun
+[dbfiddle.uk/_5stSO5p](https://dbfiddle.uk/_5stSO5p) (bu ortamda yedek, `C:\Yedek` yerine sunucunun
 varsayılan yedek klasörüne alınmıştır).

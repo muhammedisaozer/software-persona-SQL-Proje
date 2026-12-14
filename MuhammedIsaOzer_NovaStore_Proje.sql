@@ -3,7 +3,7 @@
 
 -- Bölüm 1 veritabanı ve tablolar
 
--- veritabanını oluşturma (varsa önce siliyor)
+-- 1.1 veritabanını oluşturma (varsa önce siliyor)
 USE master;
 GO
 
@@ -20,7 +20,7 @@ GO
 USE NovaStoreDB;
 GO
 
--- tablolar
+-- 1.2 tablolar
 -- Categories
 CREATE TABLE Categories
 (
@@ -138,7 +138,7 @@ INSERT INTO Orders (CustomerID, TotalAmount) VALUES
 (5, 0);
 GO
 
--- sipariş detayları
+-- Görev 4 sipariş detayları
 INSERT INTO OrderDetails (OrderID, ProductID, Quantity) VALUES
 (1,  1, 1), (1,  2, 1),
 (2,  5, 1), (2,  9, 2),
@@ -153,7 +153,7 @@ INSERT INTO OrderDetails (OrderID, ProductID, Quantity) VALUES
 (11,  8, 2);
 GO
 
--- sipariş tutarlarını adet * fiyat ile güncelleme
+-- Görev 4 sipariş tutarlarını adet * fiyat ile güncelleme
 UPDATE o
 SET    o.TotalAmount = t.Toplam
 FROM   Orders AS o
@@ -165,7 +165,7 @@ INNER JOIN (
 ) AS t ON t.OrderID = o.OrderID;
 GO
 
--- kontrol
+-- Görev 1-4 kontrol
 SELECT * FROM Categories;
 SELECT * FROM Products;
 SELECT * FROM Customers;
@@ -240,7 +240,7 @@ GO
 
 -- Bölüm 4 view ve yedek
 
--- view
+-- 4.1 view
 CREATE VIEW vw_SiparisOzet
 AS
 SELECT c.FullName    AS MusteriAdi,
@@ -253,13 +253,13 @@ INNER JOIN OrderDetails AS od ON od.OrderID   = o.OrderID
 INNER JOIN Products     AS p  ON p.ProductID  = od.ProductID;
 GO
 
--- kontrol
+-- 4.1 view kontrol
 SELECT *
 FROM   vw_SiparisOzet
 ORDER BY SiparisTarihi;
 GO
 
--- yedek alma
+-- 4.2 yedek alma
 BACKUP DATABASE NovaStoreDB
 TO DISK = 'C:\Yedek\NovaStoreDB.bak'
 WITH FORMAT,
